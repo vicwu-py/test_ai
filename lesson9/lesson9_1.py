@@ -13,7 +13,7 @@ def get_names(file_name:str)->list[str]:
     with open(file_path, encoding='utf-8') as file:
         content = file.read()
 
-    return content.split('\n')
+    return content.strip().split('\n')
 
 def get_scores(names:list[str],num:int=10)->list[dict]:
     if num > len(names):
@@ -35,8 +35,8 @@ def get_scores(names:list[str],num:int=10)->list[dict]:
 
 fieldnames = ["姓名", "國文", "英文", "數學"]
 
-def save_csv(students:list[dict],filename:str)->None:
-    fieldnames = students[0].keys()
+def save_csv(students: list[dict[str, int | str]], filename: str) -> None:
+    fieldnames = list(students[0].keys())
     current_dir = os.path.dirname(os.path.abspath(__file__))
     file_path = os.path.join(current_dir, 'assets', filename)
 
@@ -48,7 +48,12 @@ def save_csv(students:list[dict],filename:str)->None:
 
 def main():
     names: list[str] = get_names("names.txt")
-    num: int = int(input("請輸入學生數量:"))
+    while True:
+        try:
+            num: int = int(input("請輸入學生數量:"))
+            break
+        except ValueError:
+            print("請輸入有效的數字！")
     students: list[dict] = get_scores(names, num=num)
     save_csv(students, 'student.csv')
 
